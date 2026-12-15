@@ -1,0 +1,584 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&family=Geist+Pixel&family=Rubik+Doodle+Shadow&display=swap');
+
+
+
+:root {
+    --miku: #39C5BB;
+    --miku-light: #8CEAE2;
+    --miku-hover: #48DAD0;
+    --miku-dark: #239D96;
+
+    --background: #E8FFFC;
+    --surface: #FFFFFF;
+    --surface-soft: #F5FFFD;
+
+    --text: #172B3A;
+    --text-soft: #303e44;
+
+    --border: #4dbeb2;
+
+    --radius: 25px;
+    --radius-small: 15px;
+
+    --shadow:
+        0 8px 25px rgba(57, 197, 187, 0.12);
+
+    --shadow-hover:
+        0 14px 35px rgba(57, 197, 187, 0.22);
+
+    --transition: 0.25s ease;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    line-height: 1.6;
+    color: var(--text);
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(57, 197, 187, 0.13),
+            transparent 30%
+        ),
+        var(--background);
+}
+
+
+h1 {
+    font-family: "Rubik Doodle Shadow", system-ui;
+    font-size: clamp(28px, 3vw, 42px);
+    line-height: 1.3;
+    color: var(--text);
+}
+
+h2,
+h3 {
+    font-family: "DynaPuff", system-ui;
+    color: var(--text);
+}
+
+h4{
+  font-family: "Geist Pixel", sans-serif;
+}
+
+p {
+    font-family: "DynaPuff", system-ui;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--text-soft);
+}
+
+
+body {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1100px)
+        minmax(0, 1fr);
+
+    grid-template-rows: 100px 1fr;
+
+    gap: 25px;
+    padding: 25px;
+}
+
+.spaspacerLeft {
+    grid-column: 1;
+    grid-row: 1 / 3;
+}
+
+.spacerRight {
+    grid-column: 3;
+    grid-row: 1 / 3;
+}
+
+
+header {
+    grid-column: 2;
+    grid-row: 1;
+
+    display: grid;
+
+    grid-template-columns: 1fr 2fr 2fr;
+
+    align-items: center;
+    gap: 15px;
+
+    padding: 12px 20px;
+
+    background: var(--surface);
+
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    transition: var(--transition);
+}
+
+header:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.homeBtn {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+
+.logoHeader {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logoHeader img {
+    max-width: 100%;
+    max-height: 70px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+
+
+.autreBtnHeader {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+}
+
+
+
+button {
+    position: relative;
+
+    padding: 12px 20px;
+
+    color: white;
+    background-color: var(--miku);
+
+    background-image:
+        radial-gradient(
+            90% 90% at 85% 90%,
+            rgba(0, 0, 0, 0.20),
+            transparent 85%
+        ),
+        radial-gradient(
+            70% 70% at 25% 15%,
+            rgba(255, 255, 255, 0.55),
+            transparent 70%
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius-small);
+
+    box-shadow:
+        inset 0 2px 5px rgba(255, 255, 255, 0.4),
+        inset 0 -5px 12px rgba(0, 0, 0, 0.15),
+        0 5px 12px rgba(57, 197, 187, 0.2);
+
+    font-family: "DynaPuff", system-ui;
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+    user-select: none;
+
+    transition:
+        transform var(--transition),
+        background-color var(--transition),
+        box-shadow var(--transition);
+}
+
+button:hover {
+    background-color: var(--miku-hover);
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        inset 0 2px 8px rgba(255, 255, 255, 0.5),
+        0 9px 20px rgba(57, 197, 187, 0.3);
+}
+
+button:active {
+    background-color: var(--miku-dark);
+    transform: translateY(1px);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 4px;
+}
+
+
+
+content {
+    grid-column: 2;
+    grid-row: 2;
+
+    display: grid;
+
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: auto;
+
+    align-items: stretch;
+    gap: 20px;
+
+    min-width: 0;
+}
+
+
+
+.presentation {
+    grid-column: span 3;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+    min-width: 0;
+    padding: 25px;
+
+    background: var(--surface);
+
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+}
+
+.bigPresentation{
+        grid-column: span 5;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+    min-width: 0;
+    padding: 25px;
+
+    background: var(--surface);
+
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+}
+
+.presentation h1 {
+    text-align: center;
+}
+
+.presentation p {
+    text-align: justify;
+}
+
+.presentation img {
+    width: 100%;
+    max-height: 350px;
+
+    object-fit: contain;
+
+    border-radius: var(--radius-small);
+
+}
+
+.review{
+    align-self: baseline;
+}
+
+.displayAlbum{
+    margin-top: 30px;
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+
+.divers {
+    grid-column: span 2;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    min-width: 0;
+    padding: 25px;
+
+    background: var(--surface);
+
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+}
+
+.divers p {
+    text-align: justify;
+}
+
+.divers img {
+    width: 100%;
+    max-height: 350px;
+
+    object-fit: contain;
+
+    border-radius: var(--radius-small);
+
+    transition: transform 0.35s ease;
+}
+
+
+a {
+    color: var(--miku-dark);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+a:hover {
+    color: var(--text);
+}
+
+
+@media screen and (max-width: 1100px) {
+
+    body {
+        grid-template-columns: minmax(0, 900px);
+        grid-template-rows: auto 1fr;
+
+        justify-content: center;
+
+        padding: 18px;
+        gap: 18px;
+    }
+
+    .spaspacerLeft,
+    .spacerRight {
+        display: none;
+    }
+
+    header,
+    content {
+        grid-column: 1;
+    }
+
+    header {
+        grid-template-columns: 1fr 1.5fr 2fr;
+    }
+}
+
+
+@media screen and (max-width: 750px) {
+
+    body {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto;
+
+        padding: 12px;
+        gap: 15px;
+    }
+
+    header {
+        grid-template-columns: 1fr;
+        gap: 15px;
+
+        padding: 18px;
+    }
+
+    .homeBtn,
+    .logoHeader,
+    .autreBtnHeader {
+        justify-content: center;
+    }
+
+    .autreBtnHeader {
+        flex-wrap: wrap;
+    }
+
+    content {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .presentation,
+    .divers {
+        grid-column: 1;
+        padding: 20px;
+    }
+
+    .presentation img,
+    .divers img {
+        max-height: 280px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}
+
+
+
+@media screen and (max-width: 400px) {
+
+    .autreBtnHeader {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .autreBtnHeader a,
+    .autreBtnHeader button {
+        width: 100%;
+    }
+
+    .homeBtn button {
+        width: 100%;
+    }
+
+    button {
+        padding: 11px 15px;
+        font-size: 12px;
+    }
+
+    .presentation,
+    .divers {
+        padding: 15px;
+    }
+}
+
+/* ========================================
+   ACCESSIBILITÉ
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+
+/* ========================================
+   PAGE UNIQUE : défilement et menu
+======================================== */
+
+/* bouton de la page en cours */
+header button[aria-current="page"] {
+    background-color: var(--miku-dark);
+    box-shadow:
+        inset 0 3px 8px rgba(0, 0, 0, 0.2),
+        0 5px 12px rgba(57, 197, 187, 0.2);
+}
+
+/* fiches album (n'avaient pas de style) */
+.ficheProduit {
+    width: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.ficheProduit img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-small);
+    box-shadow: var(--shadow);
+}
+
+.ficheProduit p {
+    font-weight: 700;
+    color: var(--miku-dark);
+}
+
+/* image de la page contact */
+.bigPresentation > img {
+    width: 100%;
+    max-width: 320px;
+    object-fit: contain;
+    border-radius: var(--radius-small);
+}
+
+
+/* conteneur central : header + content (le menu reste visible en défilant) */
+.page {
+    grid-column: 2;
+    grid-row: 1 / -1;
+
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+
+    min-width: 0;
+}
+
+header {
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+    min-height: 100px;
+}
+
+/* les sections s'arrêtent sous le menu collant */
+#home,
+#products,
+#review,
+#contact {
+    scroll-margin-top: 140px;
+}
+
+@media screen and (max-width: 1100px) {
+    .page {
+        grid-column: 1;
+    }
+}
+
+/* sur mobile le menu est trop haut pour rester collé */
+@media screen and (max-width: 750px) {
+    header {
+        position: static;
+    }
+
+    #home,
+    #products,
+    #review,
+    #contact {
+        scroll-margin-top: 12px;
+    }
+}
